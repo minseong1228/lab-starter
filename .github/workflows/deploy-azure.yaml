@@ -28,6 +28,9 @@ jobs:
           pytest -v
           python -m harbor_portal.publish_gate docs/policies
 
+      - name: Package app only
+        run: python -c "import zipfile; z=zipfile.ZipFile('app.zip','w',zipfile.ZIP_DEFLATED); z.write('app.py','app.py'); z.close()"
+
       - name: Azure Login via OIDC (장기 비밀키 없음)
         uses: azure/login@v2
         with:
@@ -39,4 +42,4 @@ jobs:
         uses: azure/webapps-deploy@v3
         with:
           app-name: ${{ vars.AZURE_WEBAPP_NAME }}
-          package: .
+          package: app.zip

@@ -15,12 +15,15 @@ def calc_restore_storage_gb(used_gb: float) -> int:
 
 
 def calc_termination_penalty(total_discount_krw: int, remaining_base_fee_krw: int) -> dict[str, int | str]:
-    """HS-POL-002 Rev.1.8 제3조: 누적 할인액 + 잔여 기본요금의 20% (항목명: 변경 요금)."""
+    """HS-POL-002 Rev.1.8 제2조: 누적 할인액 + 잔여 기본요금의 20% (항목명: 변경 요금)."""
     if total_discount_krw < 0 or remaining_base_fee_krw < 0:
         raise ValueError("Amounts must be non-negative")
-    penalty = total_discount_krw + int(round(remaining_base_fee_krw * 0.2))
+    remaining_fee_component = remaining_base_fee_krw * 20
+    if remaining_fee_component % 100:
+        raise ValueError("Rounding policy for fractional won is not confirmed")
+    penalty = total_discount_krw + remaining_fee_component // 100
     return {
         "penalty_krw": penalty,
         "billing_item": "변경 요금",
-        "citation": "HS-POL-002 Rev.1.8 제3조",
+        "citation": "HS-POL-002 Rev.1.8 제2조",
     }
