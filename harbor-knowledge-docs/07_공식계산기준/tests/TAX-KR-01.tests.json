@@ -1,0 +1,145 @@
+{
+  "rule_id": "TAX-KR-01",
+  "cases": [
+    {
+      "case_id": "TAX-01",
+      "description": "부가세 포함가 19,000원",
+      "input": {
+        "mode": "inclusive",
+        "amount_krw": 19000
+      },
+      "expected": {
+        "inclusive_krw": 19000,
+        "supply_krw": 17273,
+        "vat_krw": 1727
+      },
+      "kind": "normal"
+    },
+    {
+      "case_id": "TAX-02",
+      "description": "부가세 포함가 49,000원",
+      "input": {
+        "mode": "inclusive",
+        "amount_krw": 49000
+      },
+      "expected": {
+        "inclusive_krw": 49000,
+        "supply_krw": 44545,
+        "vat_krw": 4455
+      },
+      "kind": "normal"
+    },
+    {
+      "case_id": "TAX-03",
+      "description": "부가세 포함가 17,100원",
+      "input": {
+        "mode": "inclusive",
+        "amount_krw": 17100
+      },
+      "expected": {
+        "inclusive_krw": 17100,
+        "supply_krw": 15545,
+        "vat_krw": 1555
+      },
+      "kind": "promo_price"
+    },
+    {
+      "case_id": "TAX-04",
+      "description": "부가세 포함가 41,650원",
+      "input": {
+        "mode": "inclusive",
+        "amount_krw": 41650
+      },
+      "expected": {
+        "inclusive_krw": 41650,
+        "supply_krw": 37864,
+        "vat_krw": 3786
+      },
+      "kind": "annual_monthly_equiv"
+    },
+    {
+      "case_id": "TAX-05",
+      "description": "부가세 포함가 499,800원",
+      "input": {
+        "mode": "inclusive",
+        "amount_krw": 499800
+      },
+      "expected": {
+        "inclusive_krw": 499800,
+        "supply_krw": 454364,
+        "vat_krw": 45436
+      },
+      "kind": "annual_total"
+    },
+    {
+      "case_id": "TAX-06",
+      "description": "부가세 포함가 9,806원",
+      "input": {
+        "mode": "inclusive",
+        "amount_krw": 9806
+      },
+      "expected": {
+        "inclusive_krw": 9806,
+        "supply_krw": 8915,
+        "vat_krw": 891
+      },
+      "kind": "prorated"
+    },
+    {
+      "case_id": "TAX-07",
+      "description": "공급가액 10,005원",
+      "input": {
+        "mode": "supply",
+        "amount_krw": 10005
+      },
+      "expected": {
+        "supply_krw": 10005,
+        "vat_krw": 1001,
+        "inclusive_krw": 11006
+      },
+      "kind": "rounding_half_up"
+    },
+    {
+      "case_id": "TAX-08",
+      "description": "공급가액 10,004원",
+      "input": {
+        "mode": "supply",
+        "amount_krw": 10004
+      },
+      "expected": {
+        "supply_krw": 10004,
+        "vat_krw": 1000,
+        "inclusive_krw": 11004
+      },
+      "kind": "rounding_down"
+    },
+    {
+      "case_id": "TAX-09",
+      "description": "부가세 포함가 1원",
+      "input": {
+        "mode": "inclusive",
+        "amount_krw": 1
+      },
+      "expected": {
+        "inclusive_krw": 1,
+        "supply_krw": 1,
+        "vat_krw": 0
+      },
+      "kind": "minimum"
+    },
+    {
+      "case_id": "TAX-10",
+      "description": "부가세 포함가 129,000원",
+      "input": {
+        "mode": "inclusive",
+        "amount_krw": 129000
+      },
+      "expected": {
+        "inclusive_krw": 129000,
+        "supply_krw": 117273,
+        "vat_krw": 11727
+      },
+      "kind": "normal"
+    }
+  ]
+}

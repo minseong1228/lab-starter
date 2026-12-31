@@ -1,0 +1,45 @@
+{
+  "definition_id": "CALC-ERROR-001",
+  "errors": [
+    {
+      "error_code": "CALC_E001",
+      "situation": "필수 입력값 누락",
+      "fixed_response_id": "MSG-CALC-001"
+    },
+    {
+      "error_code": "CALC_E002",
+      "situation": "입력 형식 오류",
+      "fixed_response_id": "MSG-CALC-002"
+    },
+    {
+      "error_code": "CALC_E003",
+      "situation": "입력값이 허용 범위 밖",
+      "fixed_response_id": "MSG-CALC-002"
+    },
+    {
+      "error_code": "CALC_E004",
+      "situation": "적용할 규칙을 찾을 수 없음",
+      "fixed_response_id": "MSG-CALC-003"
+    },
+    {
+      "error_code": "CALC_E005",
+      "situation": "기간 오류",
+      "fixed_response_id": "MSG-CALC-004"
+    },
+    {
+      "error_code": "CALC_E006",
+      "situation": "규칙 충돌",
+      "fixed_response_id": "MSG-CALC-005"
+    },
+    {
+      "error_code": "CALC_E007",
+      "situation": "계산기 사용 불가",
+      "fixed_response_id": "MSG-CALC-006"
+    },
+    {
+      "error_code": "CALC_E008",
+      "situation": "지원하지 않는 통화",
+      "fixed_response_id": "MSG-CALC-002"
+    }
+  ]
+}

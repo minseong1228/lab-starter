@@ -1,0 +1,26 @@
+{
+  "rule_id": "PENALTY-KR-01",
+  "version": "1.2",
+  "effective_from": "2026-07-01",
+  "currency": "KRW",
+  "applies_to": {
+    "billing": "annual",
+    "plans": [
+      "BACKUP_BASIC",
+      "BACKUP_PRO",
+      "DATAHUB_STANDARD",
+      "DATAHUB_ENTERPRISE"
+    ]
+  },
+  "formula": "penalty = floor(monthly_list_price * remaining_months * 0.10)",
+  "remaining_months": "약정 시작일부터 월 단위로 센 계약월 기준. 해지 효력일이 속한 계약월 k(boundary_k <= 해지 효력일 < boundary_(k+1))는 해지 효력일까지 사용한 일수(효력일 포함)를 그 계약월 일수로 나눈 만큼 사용한 것으로 본다. remaining_months = (12 - k) - (cancel_effective_date - boundary_k + 1일) / (boundary_(k+1) - boundary_k). 계약월 마지막 날에 해지하면 그 달은 전부 사용한 것으로 본다",
+  "monthly_billing": "위약금 없음",
+  "exemptions": [
+    "EX-01 결제 후 7일 이내 청약 철회",
+    "EX-02 회사 귀책 중대 장애",
+    "EX-03 약관 변경에 따른 해지",
+    "EX-04 무료 체험 기간 취소"
+  ],
+  "rounding": "ROUND-KR-01: 최종 금액 원 미만 절사",
+  "public_basis": "PENALTY-POL-001, agent-starter docs/public_cs_sample.md (남은 계약 기간 월 요금의 10%)"
+}

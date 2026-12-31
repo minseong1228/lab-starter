@@ -1,0 +1,103 @@
+{
+  "rule_id": "PRORATE-KR-01",
+  "cases": [
+    {
+      "case_id": "PRO-01",
+      "description": "Harbor Backup Basic 월 결제, 2026-12-16 가입 첫 달 일할 요금",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "signup_date": "2026-12-16"
+      },
+      "expected": {
+        "days_in_month": 31,
+        "billable_days": 16,
+        "amount_krw": 9806
+      },
+      "kind": "normal"
+    },
+    {
+      "case_id": "PRO-02",
+      "description": "Harbor Backup Pro 월 결제, 2026-01-31 가입 첫 달 일할 요금",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "signup_date": "2026-01-31"
+      },
+      "expected": {
+        "days_in_month": 31,
+        "billable_days": 1,
+        "amount_krw": 1580
+      },
+      "kind": "month_end"
+    },
+    {
+      "case_id": "PRO-03",
+      "description": "Harbor Backup Basic 월 결제, 2027-02-28 가입 첫 달 일할 요금",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "signup_date": "2027-02-28"
+      },
+      "expected": {
+        "days_in_month": 28,
+        "billable_days": 1,
+        "amount_krw": 678
+      },
+      "kind": "month_end_non_leap"
+    },
+    {
+      "case_id": "PRO-04",
+      "description": "Harbor Backup Basic 월 결제, 2028-02-28 가입 첫 달 일할 요금",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "signup_date": "2028-02-28"
+      },
+      "expected": {
+        "days_in_month": 29,
+        "billable_days": 2,
+        "amount_krw": 1310
+      },
+      "kind": "leap_year"
+    },
+    {
+      "case_id": "PRO-05",
+      "description": "Harbor Backup Basic 월 결제, 2028-02-29 가입 첫 달 일할 요금",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "signup_date": "2028-02-29"
+      },
+      "expected": {
+        "days_in_month": 29,
+        "billable_days": 1,
+        "amount_krw": 655
+      },
+      "kind": "leap_year_month_end"
+    },
+    {
+      "case_id": "PRO-06",
+      "description": "Harbor DataHub Standard 월 결제, 2026-04-01 가입 첫 달 일할 요금",
+      "input": {
+        "plan": "DATAHUB_STANDARD",
+        "signup_date": "2026-04-01"
+      },
+      "expected": {
+        "days_in_month": 30,
+        "billable_days": 30,
+        "amount_krw": 39000
+      },
+      "kind": "first_day"
+    },
+    {
+      "case_id": "PRO-07",
+      "description": "Harbor Backup Pro 월 결제, 2026-11-30 가입 첫 달 일할 요금",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "signup_date": "2026-11-30"
+      },
+      "expected": {
+        "days_in_month": 30,
+        "billable_days": 1,
+        "amount_krw": 1633
+      },
+      "kind": "month_end_30"
+    }
+  ]
+}

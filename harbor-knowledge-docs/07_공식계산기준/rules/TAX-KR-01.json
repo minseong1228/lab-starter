@@ -1,0 +1,10 @@
+{
+  "rule_id": "TAX-KR-01",
+  "version": "1.0",
+  "effective_from": "2026-01-01",
+  "region": "KR",
+  "vat_rate_percent": 10,
+  "display": "모든 표시 가격은 부가세 포함",
+  "supply_from_inclusive": "supply = round_half_up(inclusive * 10 / 11), vat = inclusive - supply",
+  "vat_from_supply": "vat = round_half_up(supply * 0.10)"
+}

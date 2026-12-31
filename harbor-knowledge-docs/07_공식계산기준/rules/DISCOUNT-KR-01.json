@@ -1,0 +1,70 @@
+{
+  "rule_id": "DISCOUNT-KR-01",
+  "version": "1.0",
+  "effective_from": "2026-07-01",
+  "currency": "KRW",
+  "discounts": {
+    "DISC-ANNUAL-15": {
+      "rate_percent": 15,
+      "group": "payment",
+      "plans": [
+        "BACKUP_BASIC",
+        "BACKUP_PRO",
+        "DATAHUB_STANDARD"
+      ],
+      "billing": "annual"
+    },
+    "DISC-ANNUAL-DHENT-20": {
+      "rate_percent": 20,
+      "group": "payment",
+      "plans": [
+        "DATAHUB_ENTERPRISE"
+      ],
+      "billing": "annual"
+    },
+    "DISC-EDU-10": {
+      "rate_percent": 10,
+      "group": "customer",
+      "plans": [
+        "BACKUP_BASIC",
+        "BACKUP_PRO",
+        "DATAHUB_STANDARD",
+        "DATAHUB_ENTERPRISE"
+      ],
+      "billing": null
+    },
+    "DISC-NPO-10": {
+      "rate_percent": 10,
+      "group": "customer",
+      "plans": [
+        "BACKUP_BASIC",
+        "BACKUP_PRO",
+        "DATAHUB_STANDARD",
+        "DATAHUB_ENTERPRISE"
+      ],
+      "billing": null
+    },
+    "PROMO-WELCOME-2026Q4": {
+      "rate_percent": 10,
+      "group": "promo",
+      "plans": [
+        "BACKUP_BASIC",
+        "BACKUP_PRO"
+      ],
+      "billing": null
+    }
+  },
+  "groups": {
+    "payment": "결제 주기 할인 (연간 결제)",
+    "customer": "고객 유형 할인 (교육기관, 비영리단체) 중 하나",
+    "promo": "프로모션"
+  },
+  "order": [
+    "payment",
+    "customer",
+    "promo"
+  ],
+  "stacking": "서로 다른 그룹은 순차 곱으로 중복 적용. 연간 결제 할인과 프로모션은 중복 불가이며 할인율이 큰 쪽만 적용. 같은 그룹은 하나만 적용",
+  "max_discount_percent": 30,
+  "rounding": "중간 단계는 반올림하지 않고 마지막에 원 미만 절사"
+}

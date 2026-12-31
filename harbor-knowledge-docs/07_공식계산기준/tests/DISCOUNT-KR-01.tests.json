@@ -1,0 +1,407 @@
+{
+  "rule_id": "DISCOUNT-KR-01",
+  "cases": [
+    {
+      "case_id": "DIS-01",
+      "description": "Harbor Backup Pro 연간 결제, 할인 DISC-ANNUAL-15, 고객 general",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "discount_codes": [
+          "DISC-ANNUAL-15"
+        ],
+        "customer": "general",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 49000,
+        "applied": [
+          "DISC-ANNUAL-15"
+        ],
+        "rejected": [],
+        "steps": [
+          {
+            "code": "DISC-ANNUAL-15",
+            "price_after_exact": "41650.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 41650,
+        "annual_charge_krw": 499800
+      },
+      "kind": "annual_only"
+    },
+    {
+      "case_id": "DIS-02",
+      "description": "Harbor Backup Pro 월 결제, 할인 PROMO-WELCOME-2026Q4, 고객 general",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "monthly",
+        "discount_codes": [
+          "PROMO-WELCOME-2026Q4"
+        ],
+        "customer": "general",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 49000,
+        "applied": [
+          "PROMO-WELCOME-2026Q4"
+        ],
+        "rejected": [],
+        "steps": [
+          {
+            "code": "PROMO-WELCOME-2026Q4",
+            "price_after_exact": "44100.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 44100,
+        "annual_charge_krw": null
+      },
+      "kind": "promo_only"
+    },
+    {
+      "case_id": "DIS-03",
+      "description": "Harbor Backup Pro 연간 결제, 할인 DISC-ANNUAL-15, PROMO-WELCOME-2026Q4, 고객 general",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "discount_codes": [
+          "DISC-ANNUAL-15",
+          "PROMO-WELCOME-2026Q4"
+        ],
+        "customer": "general",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 49000,
+        "applied": [
+          "DISC-ANNUAL-15"
+        ],
+        "rejected": [
+          {
+            "code": "PROMO-WELCOME-2026Q4",
+            "reason": "연간 결제 할인과 프로모션은 중복 불가, 할인율이 큰 쪽만 적용"
+          }
+        ],
+        "steps": [
+          {
+            "code": "DISC-ANNUAL-15",
+            "price_after_exact": "41650.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 41650,
+        "annual_charge_krw": 499800
+      },
+      "kind": "duplicate_annual_promo"
+    },
+    {
+      "case_id": "DIS-04",
+      "description": "Harbor Backup Pro 연간 결제, 할인 DISC-ANNUAL-15, DISC-EDU-10, 고객 education",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "discount_codes": [
+          "DISC-ANNUAL-15",
+          "DISC-EDU-10"
+        ],
+        "customer": "education",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 49000,
+        "applied": [
+          "DISC-ANNUAL-15",
+          "DISC-EDU-10"
+        ],
+        "rejected": [],
+        "steps": [
+          {
+            "code": "DISC-ANNUAL-15",
+            "price_after_exact": "41650.00"
+          },
+          {
+            "code": "DISC-EDU-10",
+            "price_after_exact": "37485.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 37485,
+        "annual_charge_krw": 449820
+      },
+      "kind": "stack_annual_edu"
+    },
+    {
+      "case_id": "DIS-05",
+      "description": "Harbor Backup Pro 월 결제, 할인 PROMO-WELCOME-2026Q4, DISC-EDU-10, 고객 education",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "monthly",
+        "discount_codes": [
+          "PROMO-WELCOME-2026Q4",
+          "DISC-EDU-10"
+        ],
+        "customer": "education",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 49000,
+        "applied": [
+          "DISC-EDU-10",
+          "PROMO-WELCOME-2026Q4"
+        ],
+        "rejected": [],
+        "steps": [
+          {
+            "code": "DISC-EDU-10",
+            "price_after_exact": "44100.00"
+          },
+          {
+            "code": "PROMO-WELCOME-2026Q4",
+            "price_after_exact": "39690.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 39690,
+        "annual_charge_krw": null
+      },
+      "kind": "stack_promo_edu"
+    },
+    {
+      "case_id": "DIS-06",
+      "description": "Harbor Backup Pro 연간 결제, 할인 DISC-ANNUAL-15, DISC-EDU-10, PROMO-WELCOME-2026Q4, 고객 education",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "discount_codes": [
+          "DISC-ANNUAL-15",
+          "DISC-EDU-10",
+          "PROMO-WELCOME-2026Q4"
+        ],
+        "customer": "education",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 49000,
+        "applied": [
+          "DISC-ANNUAL-15",
+          "DISC-EDU-10"
+        ],
+        "rejected": [
+          {
+            "code": "PROMO-WELCOME-2026Q4",
+            "reason": "연간 결제 할인과 프로모션은 중복 불가, 할인율이 큰 쪽만 적용"
+          }
+        ],
+        "steps": [
+          {
+            "code": "DISC-ANNUAL-15",
+            "price_after_exact": "41650.00"
+          },
+          {
+            "code": "DISC-EDU-10",
+            "price_after_exact": "37485.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 37485,
+        "annual_charge_krw": 449820
+      },
+      "kind": "three_discounts"
+    },
+    {
+      "case_id": "DIS-07",
+      "description": "Harbor Backup Pro 월 결제, 할인 DISC-EDU-10, DISC-NPO-10, 고객 education",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "monthly",
+        "discount_codes": [
+          "DISC-EDU-10",
+          "DISC-NPO-10"
+        ],
+        "customer": "education",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 49000,
+        "applied": [
+          "DISC-EDU-10"
+        ],
+        "rejected": [
+          {
+            "code": "DISC-NPO-10",
+            "reason": "비영리단체 인증 고객만 대상"
+          }
+        ],
+        "steps": [
+          {
+            "code": "DISC-EDU-10",
+            "price_after_exact": "44100.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 44100,
+        "annual_charge_krw": null
+      },
+      "kind": "same_group"
+    },
+    {
+      "case_id": "DIS-08",
+      "description": "Harbor DataHub Enterprise 연간 결제, 할인 DISC-ANNUAL-DHENT-20, DISC-EDU-10, 고객 education",
+      "input": {
+        "plan": "DATAHUB_ENTERPRISE",
+        "billing": "annual",
+        "discount_codes": [
+          "DISC-ANNUAL-DHENT-20",
+          "DISC-EDU-10"
+        ],
+        "customer": "education",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 129000,
+        "applied": [
+          "DISC-ANNUAL-DHENT-20",
+          "DISC-EDU-10"
+        ],
+        "rejected": [],
+        "steps": [
+          {
+            "code": "DISC-ANNUAL-DHENT-20",
+            "price_after_exact": "103200.00"
+          },
+          {
+            "code": "DISC-EDU-10",
+            "price_after_exact": "92880.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 92880,
+        "annual_charge_krw": 1114560
+      },
+      "kind": "stack_20_10"
+    },
+    {
+      "case_id": "DIS-09",
+      "description": "Harbor Backup Basic 월 결제, 할인 DISC-EDU-10, 고객 general",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "monthly",
+        "discount_codes": [
+          "DISC-EDU-10"
+        ],
+        "customer": "general",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 19000,
+        "applied": [],
+        "rejected": [
+          {
+            "code": "DISC-EDU-10",
+            "reason": "교육기관 인증 고객만 대상"
+          }
+        ],
+        "steps": [],
+        "cap_applied": false,
+        "final_monthly_krw": 19000,
+        "annual_charge_krw": null
+      },
+      "kind": "not_eligible"
+    },
+    {
+      "case_id": "DIS-10",
+      "description": "Harbor Backup Basic 월 결제, 할인 PROMO-WELCOME-2026Q4, 고객 general",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "monthly",
+        "discount_codes": [
+          "PROMO-WELCOME-2026Q4"
+        ],
+        "customer": "general",
+        "promo_active": false
+      },
+      "expected": {
+        "base_monthly_krw": 19000,
+        "applied": [],
+        "rejected": [
+          {
+            "code": "PROMO-WELCOME-2026Q4",
+            "reason": "프로모션 기간 아님"
+          }
+        ],
+        "steps": [],
+        "cap_applied": false,
+        "final_monthly_krw": 19000,
+        "annual_charge_krw": null
+      },
+      "kind": "promo_expired"
+    },
+    {
+      "case_id": "DIS-11",
+      "description": "Harbor DataHub Standard 월 결제, 할인 PROMO-WELCOME-2026Q4, 고객 general",
+      "input": {
+        "plan": "DATAHUB_STANDARD",
+        "billing": "monthly",
+        "discount_codes": [
+          "PROMO-WELCOME-2026Q4"
+        ],
+        "customer": "general",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 39000,
+        "applied": [],
+        "rejected": [
+          {
+            "code": "PROMO-WELCOME-2026Q4",
+            "reason": "대상 요금제 아님"
+          }
+        ],
+        "steps": [],
+        "cap_applied": false,
+        "final_monthly_krw": 39000,
+        "annual_charge_krw": null
+      },
+      "kind": "promo_wrong_product"
+    },
+    {
+      "case_id": "DIS-12",
+      "description": "Harbor Backup Basic 연간 결제, 할인 DISC-ANNUAL-15, DISC-NPO-10, 고객 nonprofit",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "annual",
+        "discount_codes": [
+          "DISC-ANNUAL-15",
+          "DISC-NPO-10"
+        ],
+        "customer": "nonprofit",
+        "promo_active": true
+      },
+      "expected": {
+        "base_monthly_krw": 19000,
+        "applied": [
+          "DISC-ANNUAL-15",
+          "DISC-NPO-10"
+        ],
+        "rejected": [],
+        "steps": [
+          {
+            "code": "DISC-ANNUAL-15",
+            "price_after_exact": "16150.00"
+          },
+          {
+            "code": "DISC-NPO-10",
+            "price_after_exact": "14535.00"
+          }
+        ],
+        "cap_applied": false,
+        "final_monthly_krw": 14535,
+        "annual_charge_krw": 174420
+      },
+      "kind": "rounding_floor"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.harbor-software.example/schemas/knowledge-doc-metadata.json",
+  "title": "지식 문서 공통 메타데이터 (명세 11절)",
+  "type": "object",
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "document_type": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string",
+      "description": "본문 요약. 본문 전체는 front matter 뒤의 Markdown 본문"
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "public_status": {
+      "type": "string",
+      "enum": [
+        "approved_public",
+        "pending_review",
+        "internal_only",
+        "rejected"
+      ]
+    },
+    "effective_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_scope": {},
+    "customer_scope": {},
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "policy_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calculation_rule_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "superseded_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_review_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "owner_team": {
+      "type": "string"
+    },
+    "confidentiality": {
+      "type": "string",
+      "enum": [
+        "public",
+        "internal",
+        "confidential"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "expired",
+        "retired"
+      ]
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "front matter 뒤 본문(UTF-8)의 SHA-256"
+    }
+  },
+  "required": [
+    "document_id",
+    "title",
+    "document_type",
+    "content",
+    "source_url",
+    "public_status",
+    "effective_from",
+    "version",
+    "language",
+    "last_reviewed_at",
+    "approved_at",
+    "owner_team",
+    "confidentiality",
+    "status"
+  ],
+  "indexing_rule": "public_status=approved_public, approved_at, effective_from/effective_to(기준일 포함), version, source_url, product_scope, customer_scope, status=active, confidentiality=public 이 모두 확인되어야 검색 대상"
+}

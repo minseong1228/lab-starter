@@ -1,0 +1,216 @@
+{
+  "rule_id": "REFUND-KR-01",
+  "cases": [
+    {
+      "case_id": "REF-01",
+      "description": "Harbor Backup Basic 월 결제, 시작 2026-12-01, 요청 2026-12-05, 사용 안 함",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "monthly",
+        "term_start": "2026-12-01",
+        "request_date": "2026-12-05",
+        "used_paid_features": false,
+        "exempt_code": null,
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 19000,
+        "refund_krw": 19000,
+        "reason": "결제 후 7일 이내, 유료 기능 미사용: 전액 환불"
+      },
+      "kind": "within_7_days_unused"
+    },
+    {
+      "case_id": "REF-02",
+      "description": "Harbor Backup Basic 월 결제, 시작 2026-12-01, 요청 2026-12-08, 사용 안 함",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "monthly",
+        "term_start": "2026-12-01",
+        "request_date": "2026-12-08",
+        "used_paid_features": false,
+        "exempt_code": null,
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 19000,
+        "refund_krw": 19000,
+        "reason": "결제 후 7일 이내, 유료 기능 미사용: 전액 환불"
+      },
+      "kind": "boundary_day_7"
+    },
+    {
+      "case_id": "REF-03",
+      "description": "Harbor Backup Basic 월 결제, 시작 2026-12-01, 요청 2026-12-09, 사용 안 함",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "monthly",
+        "term_start": "2026-12-01",
+        "request_date": "2026-12-09",
+        "used_paid_features": false,
+        "exempt_code": null,
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 19000,
+        "refund_krw": 0,
+        "reason": "월 결제는 7일 경과 또는 사용 시 환불 없음, 결제 기간 말일까지 이용"
+      },
+      "kind": "boundary_day_8"
+    },
+    {
+      "case_id": "REF-04",
+      "description": "Harbor Backup Pro 월 결제, 시작 2026-12-01, 요청 2026-12-03, 사용 함",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "monthly",
+        "term_start": "2026-12-01",
+        "request_date": "2026-12-03",
+        "used_paid_features": true,
+        "exempt_code": null,
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 49000,
+        "refund_krw": 0,
+        "reason": "월 결제는 7일 경과 또는 사용 시 환불 없음, 결제 기간 말일까지 이용"
+      },
+      "kind": "used_service"
+    },
+    {
+      "case_id": "REF-05",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 요청 2026-06-30, 사용 함",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "term_start": "2026-03-01",
+        "request_date": "2026-06-30",
+        "used_paid_features": true,
+        "exempt_code": null,
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 499800,
+        "remaining_fee_krw": 332743,
+        "remaining_days": 243,
+        "total_days": 365,
+        "penalty_krw": 39200,
+        "refund_krw": 293543,
+        "extra_charge_krw": 0,
+        "reason": "연간 선결제 중도 해지: 잔여 이용료에서 위약금을 뺌"
+      },
+      "kind": "annual_midterm"
+    },
+    {
+      "case_id": "REF-06",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 요청 2026-03-04, 사용 안 함",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "term_start": "2026-03-01",
+        "request_date": "2026-03-04",
+        "used_paid_features": false,
+        "exempt_code": null,
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 499800,
+        "refund_krw": 499800,
+        "penalty_krw": 0,
+        "reason": "결제 후 7일 이내, 유료 기능 미사용: 전액 환불"
+      },
+      "kind": "annual_within_7_days"
+    },
+    {
+      "case_id": "REF-07",
+      "description": "Harbor Backup Basic 연간 결제, 시작 2026-03-01, 요청 2027-02-20, 사용 함",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "annual",
+        "term_start": "2026-03-01",
+        "request_date": "2027-02-20",
+        "used_paid_features": true,
+        "exempt_code": null,
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 193800,
+        "remaining_fee_krw": 4247,
+        "remaining_days": 8,
+        "total_days": 365,
+        "penalty_krw": 542,
+        "refund_krw": 3705,
+        "extra_charge_krw": 0,
+        "reason": "연간 선결제 중도 해지: 잔여 이용료에서 위약금을 뺌"
+      },
+      "kind": "penalty_exceeds_remaining"
+    },
+    {
+      "case_id": "REF-08",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 요청 2026-06-30, 사용 함",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "term_start": "2026-03-01",
+        "request_date": "2026-06-30",
+        "used_paid_features": true,
+        "exempt_code": "EX-02",
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 499800,
+        "remaining_fee_krw": 332743,
+        "remaining_days": 243,
+        "total_days": 365,
+        "penalty_krw": 0,
+        "refund_krw": 332743,
+        "extra_charge_krw": 0,
+        "reason": "연간 선결제 중도 해지: 잔여 이용료에서 위약금을 뺌"
+      },
+      "kind": "exempt"
+    },
+    {
+      "case_id": "REF-09",
+      "description": "Harbor Backup Basic 월 결제, 시작 2026-12-10, 요청 2026-12-12, 사용 안 함",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "monthly",
+        "term_start": "2026-12-10",
+        "request_date": "2026-12-12",
+        "used_paid_features": false,
+        "exempt_code": null,
+        "promo_discount_krw": 1900
+      },
+      "expected": {
+        "paid_krw": 17100,
+        "refund_krw": 17100,
+        "reason": "결제 후 7일 이내, 유료 기능 미사용: 전액 환불"
+      },
+      "kind": "promo_first_payment"
+    },
+    {
+      "case_id": "REF-10",
+      "description": "Harbor DataHub Standard 연간 결제, 시작 2027-03-01, 요청 2027-09-01, 사용 함",
+      "input": {
+        "plan": "DATAHUB_STANDARD",
+        "billing": "annual",
+        "term_start": "2027-03-01",
+        "request_date": "2027-09-01",
+        "used_paid_features": true,
+        "exempt_code": null,
+        "promo_discount_krw": 0
+      },
+      "expected": {
+        "paid_krw": 397800,
+        "remaining_fee_krw": 196726,
+        "remaining_days": 181,
+        "total_days": 366,
+        "penalty_krw": 23270,
+        "refund_krw": 173456,
+        "extra_charge_krw": 0,
+        "reason": "연간 선결제 중도 해지: 잔여 이용료에서 위약금을 뺌"
+      },
+      "kind": "leap_day_in_term"
+    }
+  ]
+}

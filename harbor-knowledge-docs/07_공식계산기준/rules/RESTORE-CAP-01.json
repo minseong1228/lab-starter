@@ -1,0 +1,8 @@
+{
+  "rule_id": "RESTORE-CAP-01",
+  "version": "1.0",
+  "effective_from": "2026-01-01",
+  "unit": "GB (1TB = 1,000GB)",
+  "formula": "required_gb = max(10, ceil(used_gb * 2 / 10) * 10)",
+  "public_basis": "HS-POL-001 제2조: 복원 저장공간은 원본 사용량의 2배를 10GB 단위로 올림"
+}

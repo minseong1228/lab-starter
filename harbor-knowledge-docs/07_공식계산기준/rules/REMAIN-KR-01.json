@@ -1,0 +1,10 @@
+{
+  "rule_id": "REMAIN-KR-01",
+  "version": "1.0",
+  "effective_from": "2026-07-01",
+  "currency": "KRW",
+  "formula": "remaining_fee = floor(annual_prepaid * remaining_days / total_days)",
+  "total_days": "약정 시작일부터 약정 종료일까지 포함 일수 (윤년이면 366)",
+  "remaining_days": "해지 효력일 다음 날부터 약정 종료일까지 일수. 해지 효력일은 사용일에 포함",
+  "term_end": "약정 시작일에 12개월을 더한 날의 전날. 월말은 그 달 말일로 맞춘다"
+}

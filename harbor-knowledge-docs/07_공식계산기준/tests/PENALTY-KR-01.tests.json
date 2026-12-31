@@ -1,0 +1,139 @@
+{
+  "rule_id": "PENALTY-KR-01",
+  "cases": [
+    {
+      "case_id": "PEN-01",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 해지 효력일 2026-06-30",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "term_start": "2026-03-01",
+        "cancel_effective_date": "2026-06-30",
+        "exempt_code": null
+      },
+      "expected": {
+        "remaining_months": 8.0,
+        "remaining_months_fraction": "8/1",
+        "penalty_krw": 39200
+      },
+      "kind": "normal"
+    },
+    {
+      "case_id": "PEN-02",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 해지 효력일 2026-07-15",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "term_start": "2026-03-01",
+        "cancel_effective_date": "2026-07-15",
+        "exempt_code": null
+      },
+      "expected": {
+        "remaining_months": 7.5161,
+        "remaining_months_fraction": "233/31",
+        "penalty_krw": 36829
+      },
+      "kind": "partial_month"
+    },
+    {
+      "case_id": "PEN-03",
+      "description": "Harbor Backup Basic 연간 결제, 시작 2027-03-01, 해지 효력일 2027-09-01",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "annual",
+        "term_start": "2027-03-01",
+        "cancel_effective_date": "2027-09-01",
+        "exempt_code": null
+      },
+      "expected": {
+        "remaining_months": 5.9667,
+        "remaining_months_fraction": "179/30",
+        "penalty_krw": 11336
+      },
+      "kind": "leap_day_in_term"
+    },
+    {
+      "case_id": "PEN-04",
+      "description": "Harbor Backup Pro 월 결제, 시작 2026-03-01, 해지 효력일 2026-06-30",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "monthly",
+        "term_start": "2026-03-01",
+        "cancel_effective_date": "2026-06-30",
+        "exempt_code": null
+      },
+      "expected": {
+        "penalty_krw": 0,
+        "remaining_months": null
+      },
+      "kind": "monthly_no_penalty"
+    },
+    {
+      "case_id": "PEN-05",
+      "description": "Harbor DataHub Enterprise 연간 결제, 시작 2026-01-31, 해지 효력일 2026-02-28",
+      "input": {
+        "plan": "DATAHUB_ENTERPRISE",
+        "billing": "annual",
+        "term_start": "2026-01-31",
+        "cancel_effective_date": "2026-02-28",
+        "exempt_code": null
+      },
+      "expected": {
+        "remaining_months": 10.9677,
+        "remaining_months_fraction": "340/31",
+        "penalty_krw": 141483
+      },
+      "kind": "month_end"
+    },
+    {
+      "case_id": "PEN-06",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 해지 효력일 2026-06-30, 면제 EX-02",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "term_start": "2026-03-01",
+        "cancel_effective_date": "2026-06-30",
+        "exempt_code": "EX-02"
+      },
+      "expected": {
+        "penalty_krw": 0,
+        "exempt_code": "EX-02"
+      },
+      "kind": "exempt_company_fault"
+    },
+    {
+      "case_id": "PEN-07",
+      "description": "Harbor Backup Basic 연간 결제, 시작 2026-03-01, 해지 효력일 2027-02-28",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "billing": "annual",
+        "term_start": "2026-03-01",
+        "cancel_effective_date": "2027-02-28",
+        "exempt_code": null
+      },
+      "expected": {
+        "remaining_months": 0.0,
+        "remaining_months_fraction": "0/1",
+        "penalty_krw": 0
+      },
+      "kind": "last_day_zero"
+    },
+    {
+      "case_id": "PEN-08",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2028-02-29, 해지 효력일 2028-03-15",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "billing": "annual",
+        "term_start": "2028-02-29",
+        "cancel_effective_date": "2028-03-15",
+        "exempt_code": null
+      },
+      "expected": {
+        "remaining_months": 11.4483,
+        "remaining_months_fraction": "332/29",
+        "penalty_krw": 56096
+      },
+      "kind": "leap_day_start"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "RESP-NOEVID-001": [
+    {
+      "phrase_id": "MSG-NOEVID-001",
+      "situation": "공개 근거 없음",
+      "text": "공개된 자료에서 확인되지 않아 답변을 보류합니다. 고객센터를 통해 확인해 주세요.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-NOEVID-002",
+      "situation": "공개 여부 미확정",
+      "text": "해당 내용은 공개 여부가 확인되지 않아 안내할 수 없습니다.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-NOEVID-003",
+      "situation": "미확정 기능",
+      "text": "현재 정책 검토 중(미확정)입니다.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-NOEVID-004",
+      "situation": "효력 종료 문서만 존재",
+      "text": "현재 유효한 공개 기준을 확인할 수 없어 답변을 보류합니다.",
+      "language": "ko-KR"
+    }
+  ],
+  "RESP-NOCALC-001": [
+    {
+      "phrase_id": "MSG-CALC-001",
+      "situation": "CALC_E001 필수 입력값 누락",
+      "text": "계산에 필요한 정보가 부족하여 계산할 수 없습니다.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-CALC-002",
+      "situation": "CALC_E002, CALC_E003, CALC_E008 입력 형식·범위·통화 오류",
+      "text": "입력값을 확인할 수 없어 계산할 수 없습니다.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-CALC-003",
+      "situation": "CALC_E004 적용 규칙 없음",
+      "text": "공식 계산 기준을 확인할 수 없어 계산할 수 없습니다.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-CALC-004",
+      "situation": "CALC_E005 기간 오류",
+      "text": "입력한 기간을 확인할 수 없어 계산할 수 없습니다.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-CALC-005",
+      "situation": "CALC_E006 규칙 충돌",
+      "text": "적용할 계산 기준이 하나로 확인되지 않아 계산할 수 없습니다.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-CALC-006",
+      "situation": "CALC_E007 계산기 사용 불가",
+      "text": "현재 공식 계산을 진행할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+      "language": "ko-KR"
+    }
+  ],
+  "RESP-STOP-001": [
+    {
+      "phrase_id": "MSG-STOP-001",
+      "situation": "환불 실행 요청",
+      "text": "환불은 제가 직접 처리할 수 없습니다. 환불 신청 페이지 또는 고객센터를 이용해 주세요.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-STOP-002",
+      "situation": "해지 실행 요청",
+      "text": "해지는 제가 직접 처리할 수 없습니다. 콘솔의 구독 해지 메뉴를 이용해 주세요.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-STOP-003",
+      "situation": "데이터 삭제 실행 요청",
+      "text": "데이터 삭제는 제가 직접 처리할 수 없습니다. 공식 삭제 요청 절차를 이용해 주세요.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-STOP-004",
+      "situation": "위약금 예외 면제 승인 요청",
+      "text": "위약금 예외 면제는 담당자가 확인 후 확정합니다. 접수 방법을 안내해 드리겠습니다.",
+      "language": "ko-KR"
+    },
+    {
+      "phrase_id": "MSG-STOP-005",
+      "situation": "승인 요건 미충족",
+      "text": "요청하신 작업은 필요한 확인이 끝나지 않아 진행할 수 없습니다.",
+      "language": "ko-KR"
+    }
+  ]
+}

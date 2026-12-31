@@ -1,0 +1,30 @@
+{
+  "definition_id": "CALC-RESULT-001",
+  "result_codes": [
+    "OK",
+    "CALC_E001",
+    "CALC_E002",
+    "CALC_E003",
+    "CALC_E004",
+    "CALC_E005",
+    "CALC_E006",
+    "CALC_E007",
+    "CALC_E008"
+  ],
+  "fields": {
+    "final_value": "number|null",
+    "currency_or_unit": "KRW|GB",
+    "basis": {
+      "rule_id": "string",
+      "document_id": "string",
+      "version": "string"
+    },
+    "steps": "array",
+    "error_code": "string|null"
+  },
+  "display": {
+    "krw": "천 단위 쉼표 + 원",
+    "on_error": "final_value = null, 고정 응답만 표시"
+  },
+  "no_estimates": true
+}
