@@ -1,0 +1,126 @@
+{
+  "rule_id": "REMAIN-KR-01",
+  "cases": [
+    {
+      "case_id": "REM-01",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 해지 효력일 2026-06-30",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "term_start": "2026-03-01",
+        "cancel_effective_date": "2026-06-30"
+      },
+      "expected": {
+        "term_end": "2027-02-28",
+        "total_days": 365,
+        "used_days": 122,
+        "remaining_days": 243,
+        "prepaid_krw": 499800,
+        "remaining_fee_krw": 332743
+      },
+      "kind": "normal"
+    },
+    {
+      "case_id": "REM-02",
+      "description": "Harbor Backup Basic 연간 결제, 시작 2027-03-01, 해지 효력일 2027-09-01",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "term_start": "2027-03-01",
+        "cancel_effective_date": "2027-09-01"
+      },
+      "expected": {
+        "term_end": "2028-02-29",
+        "total_days": 366,
+        "used_days": 185,
+        "remaining_days": 181,
+        "prepaid_krw": 193800,
+        "remaining_fee_krw": 95840
+      },
+      "kind": "leap_day_in_term"
+    },
+    {
+      "case_id": "REM-03",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2028-02-29, 해지 효력일 2028-08-31",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "term_start": "2028-02-29",
+        "cancel_effective_date": "2028-08-31"
+      },
+      "expected": {
+        "term_end": "2029-02-27",
+        "total_days": 365,
+        "used_days": 185,
+        "remaining_days": 180,
+        "prepaid_krw": 499800,
+        "remaining_fee_krw": 246476
+      },
+      "kind": "leap_day_start_month_end"
+    },
+    {
+      "case_id": "REM-04",
+      "description": "Harbor DataHub Standard 연간 결제, 시작 2026-01-31, 해지 효력일 2026-02-28",
+      "input": {
+        "plan": "DATAHUB_STANDARD",
+        "term_start": "2026-01-31",
+        "cancel_effective_date": "2026-02-28"
+      },
+      "expected": {
+        "term_end": "2027-01-30",
+        "total_days": 365,
+        "used_days": 29,
+        "remaining_days": 336,
+        "prepaid_krw": 397800,
+        "remaining_fee_krw": 366193
+      },
+      "kind": "month_end_start"
+    },
+    {
+      "case_id": "REM-05",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 해지 효력일 2027-02-28",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "term_start": "2026-03-01",
+        "cancel_effective_date": "2027-02-28"
+      },
+      "expected": {
+        "term_end": "2027-02-28",
+        "total_days": 365,
+        "used_days": 365,
+        "remaining_days": 0,
+        "prepaid_krw": 499800,
+        "remaining_fee_krw": 0
+      },
+      "kind": "last_day_zero_remaining"
+    },
+    {
+      "case_id": "REM-06",
+      "description": "Harbor Backup Basic 연간 결제, 시작 2026-07-01, 해지 효력일 2026-07-01",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "term_start": "2026-07-01",
+        "cancel_effective_date": "2026-07-01"
+      },
+      "expected": {
+        "term_end": "2027-06-30",
+        "total_days": 365,
+        "used_days": 1,
+        "remaining_days": 364,
+        "prepaid_krw": 193800,
+        "remaining_fee_krw": 193269
+      },
+      "kind": "same_day"
+    },
+    {
+      "case_id": "REM-07",
+      "description": "Harbor Backup Pro 연간 결제, 시작 2026-03-01, 해지 효력일 2027-03-01",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "term_start": "2026-03-01",
+        "cancel_effective_date": "2027-03-01"
+      },
+      "expected": {
+        "error": "CALC_E005"
+      },
+      "kind": "out_of_term_error"
+    }
+  ]
+}

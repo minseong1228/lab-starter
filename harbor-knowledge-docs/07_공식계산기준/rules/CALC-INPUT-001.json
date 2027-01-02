@@ -1,0 +1,100 @@
+{
+  "definition_id": "CALC-INPUT-001",
+  "fields": [
+    {
+      "field_id": "plan",
+      "type": "string",
+      "unit": null,
+      "required": true,
+      "allowed": [
+        "BACKUP_BASIC",
+        "BACKUP_PRO",
+        "DATAHUB_STANDARD",
+        "DATAHUB_ENTERPRISE"
+      ]
+    },
+    {
+      "field_id": "billing",
+      "type": "string",
+      "unit": null,
+      "required": true,
+      "allowed": [
+        "monthly",
+        "annual"
+      ]
+    },
+    {
+      "field_id": "term_start",
+      "type": "date",
+      "unit": "YYYY-MM-DD",
+      "required": true
+    },
+    {
+      "field_id": "cancel_effective_date",
+      "type": "date",
+      "unit": "YYYY-MM-DD",
+      "required": "conditional"
+    },
+    {
+      "field_id": "signup_date",
+      "type": "date",
+      "unit": "YYYY-MM-DD",
+      "required": "conditional"
+    },
+    {
+      "field_id": "used_paid_features",
+      "type": "boolean",
+      "unit": null,
+      "required": "conditional"
+    },
+    {
+      "field_id": "discount_codes",
+      "type": "array[string]",
+      "unit": null,
+      "required": false,
+      "allowed": [
+        "DISC-ANNUAL-15",
+        "DISC-ANNUAL-DHENT-20",
+        "DISC-EDU-10",
+        "DISC-NPO-10",
+        "PROMO-WELCOME-2026Q4"
+      ]
+    },
+    {
+      "field_id": "customer",
+      "type": "string",
+      "unit": null,
+      "required": false,
+      "allowed": [
+        "general",
+        "education",
+        "nonprofit"
+      ]
+    },
+    {
+      "field_id": "used",
+      "type": "number",
+      "unit": "GB|TB",
+      "required": "conditional",
+      "min": 0
+    },
+    {
+      "field_id": "exempt_code",
+      "type": "string",
+      "unit": null,
+      "required": false,
+      "allowed": [
+        "EX-01",
+        "EX-02",
+        "EX-03",
+        "EX-04"
+      ]
+    }
+  ],
+  "never_request": [
+    "password",
+    "token",
+    "card_number",
+    "resident_registration_number"
+  ]
+}

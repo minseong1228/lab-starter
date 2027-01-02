@@ -1,0 +1,10 @@
+{
+  "rule_id": "PRORATE-KR-01",
+  "version": "1.0",
+  "effective_from": "2026-01-01",
+  "currency": "KRW",
+  "formula": "first_month = floor(monthly_list_price * billable_days / days_in_month)",
+  "billable_days": "가입일 포함, 그 달 말일까지",
+  "days_in_month": "가입한 달의 실제 일수 (28, 29, 30, 31)",
+  "applies_to": "월 결제 신규 가입의 첫 달. 연간 결제는 일할하지 않는다"
+}

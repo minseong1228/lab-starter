@@ -1,0 +1,141 @@
+{
+  "rule_id": "RESTORE-CAP-01",
+  "cases": [
+    {
+      "case_id": "CAP-01",
+      "description": "Harbor Backup Basic 원본 사용량 120GB",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "used": 120,
+        "unit": "GB"
+      },
+      "expected": {
+        "used_gb": 120,
+        "raw_double_gb": 240,
+        "required_gb": 240,
+        "plan_capacity_gb": 500,
+        "fits_in_plan": true
+      },
+      "kind": "normal"
+    },
+    {
+      "case_id": "CAP-02",
+      "description": "Harbor Backup Basic 원본 사용량 123GB",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "used": 123,
+        "unit": "GB"
+      },
+      "expected": {
+        "used_gb": 123,
+        "raw_double_gb": 246,
+        "required_gb": 250,
+        "plan_capacity_gb": 500,
+        "fits_in_plan": true
+      },
+      "kind": "round_up_10gb"
+    },
+    {
+      "case_id": "CAP-03",
+      "description": "Harbor Backup Basic 원본 사용량 3GB",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "used": 3,
+        "unit": "GB"
+      },
+      "expected": {
+        "used_gb": 3,
+        "raw_double_gb": 6,
+        "required_gb": 10,
+        "plan_capacity_gb": 500,
+        "fits_in_plan": true
+      },
+      "kind": "minimum_10gb"
+    },
+    {
+      "case_id": "CAP-04",
+      "description": "Harbor Backup Pro 원본 사용량 1.2TB",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "used": 1.2,
+        "unit": "TB"
+      },
+      "expected": {
+        "used_gb": 1200.0,
+        "raw_double_gb": 2400.0,
+        "required_gb": 2400,
+        "plan_capacity_gb": 2000,
+        "fits_in_plan": false
+      },
+      "kind": "unit_conversion"
+    },
+    {
+      "case_id": "CAP-05",
+      "description": "Harbor Backup Basic 원본 사용량 260GB",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "used": 260,
+        "unit": "GB"
+      },
+      "expected": {
+        "used_gb": 260,
+        "raw_double_gb": 520,
+        "required_gb": 520,
+        "plan_capacity_gb": 500,
+        "fits_in_plan": false
+      },
+      "kind": "exceeds_plan"
+    },
+    {
+      "case_id": "CAP-06",
+      "description": "Harbor Backup Basic 원본 사용량 250GB",
+      "input": {
+        "plan": "BACKUP_BASIC",
+        "used": 250,
+        "unit": "GB"
+      },
+      "expected": {
+        "used_gb": 250,
+        "raw_double_gb": 500,
+        "required_gb": 500,
+        "plan_capacity_gb": 500,
+        "fits_in_plan": true
+      },
+      "kind": "exact_plan_limit"
+    },
+    {
+      "case_id": "CAP-07",
+      "description": "Harbor DataHub Enterprise 원본 사용량 4.8TB",
+      "input": {
+        "plan": "DATAHUB_ENTERPRISE",
+        "used": 4.8,
+        "unit": "TB"
+      },
+      "expected": {
+        "used_gb": 4800.0,
+        "raw_double_gb": 9600.0,
+        "required_gb": 9600,
+        "plan_capacity_gb": 10000,
+        "fits_in_plan": true
+      },
+      "kind": "unit_conversion"
+    },
+    {
+      "case_id": "CAP-08",
+      "description": "Harbor Backup Pro 원본 사용량 0GB",
+      "input": {
+        "plan": "BACKUP_PRO",
+        "used": 0,
+        "unit": "GB"
+      },
+      "expected": {
+        "used_gb": 0,
+        "raw_double_gb": 0,
+        "required_gb": 10,
+        "plan_capacity_gb": 2000,
+        "fits_in_plan": true
+      },
+      "kind": "zero_usage"
+    }
+  ]
+}
